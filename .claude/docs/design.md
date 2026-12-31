@@ -17,7 +17,7 @@ cheering twins, and every third one makes Reginald dance. Crooked cuts get laugh
 | **The Grand Tour** | 60 levels, 12 in each of 5 places, 3 throws and 3 stars each. The first star opens the next level. Level 6 of each place is "The One Cut". |
 | **Endless dinner** | 9 courses, then encores that never stop getting harder. Pick gifts between courses; two matching gifts make a secret recipe. |
 | **Today's table** | the same Endless dinner for everybody that day; the first try counts |
-| **Dressing room** | 92 things to wear, which he puts on himself, bought with coins. He may love it, cry, refuse, hide, dodge, swap it or sneeze it off. |
+| **Dressing room** | 92 things to wear, which he puts on himself. What he puts on stays on, in every game. 75 are free; 17 special pieces are locked until bought with coins, and a locked piece never goes on. (Trying on things that quietly vanished later felt like a bug.) He may love it, cry, refuse, hide, dodge, swap it or sneeze it off. |
 
 Each place brings its own toy: garden bumpers, royal walls, ice pads and portals, moon spinning arms. Syrup appears later.
 

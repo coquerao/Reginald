@@ -25,7 +25,7 @@ Throw a pizza wheel around a table of cakes, melons and jellies. It bounces off 
 
 - **A cat with a life of his own.** Real 3D fur, ears, eyelids, brows, paws and tail that all move by themselves. He talks with a real voice and matching lips,
   chews, dances, laughs, cries, sulks, grooms himself and hits your wheel back with an oven glove.
-- **A dressing room.** 92 things to try on in 11 kinds, from a top hat to a rubber duck, balloons or invisible fur, plus sliders for his belly, ears, fluff and voice.
+- **A dressing room.** 92 things to wear in 11 kinds (most of them free), from a top hat to a rubber duck, balloons or invisible fur, plus sliders for his belly, ears, fluff and voice.
   Spin him with your finger, tickle him, give him a bath, send him down the runway or take his picture. Usually he lets you. Sometimes he throws the hat away.
 - **60 levels in five places**, each with three stars: a patisserie, a moonlit garden, a royal banquet, an ice palace and the moon.
 - **Endless dinner**: nine courses that get harder, with gifts that combine into secret recipes. **Today's table** is the same for everybody.
