@@ -1,7 +1,7 @@
 // The rules and physics of the game, with no drawing or sound, so that thousands of runs can be tested on their own.
 (function (root) {
 const rng = s => { let a = s | 0; const f = () => { a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; f.get = () => a; f.set = v => { a = v; }; return f; };
-const W = 3.1, D = 5.8, WR = .30, DT = 1 / 90, VMIN = 9, VMAX = 23, VCAP = 27, DRAG = 4.5, STOP = 2.3, GRAZE = .20;
+const W = 3.1, D = 5.8, WR = .30, DT = 1 / 90, VMIN = 12, VMAX = 29, VCAP = 34, DRAG = 3.85, STOP = 2.8, GRAZE = .20;
 const ngon = (n, r, o = 0) => Array.from({ length: n }, (_, i) => [r * Math.cos(o + i * 2 * Math.PI / n), r * Math.sin(o + i * 2 * Math.PI / n)]);
 const KIND = {
   jelly: { P: ngon(20, .80), pts: 8, tag: 'sweet', h: .95 }, melon: { P: ngon(22, .98), pts: 7, tag: 'fruit', h: 1.05 }, cake: { P: ngon(20, .84), pts: 10, tag: 'cake', h: .9 },
@@ -44,7 +44,7 @@ const RECIPES = {
   hole: { n: 'The Black Hole', a: 'magnet', b: 'whisk', d: 'A spin pulls everything nearby in, then bursts it' }, midas: { n: 'The Golden Touch', a: 'gold', b: 'syrup', d: 'After you cut gold, the next 6 cuts are gold too' }, pack: { n: 'The Pack', a: 'split', b: 'hound', d: 'Every new wheel hunts down a whole dessert' }, inferno: { n: 'The Inferno', a: 'chain', b: 'bite', d: 'Bite-size bursts are twice as wide' }, matinee: { n: 'The Matinee', a: 'spin', b: 'refill', d: 'Every spin adds +4 mult' }
 };
 const REPS = ['An ordinary evening', 'He wants 20% more', 'A whim every second course', 'Your wheel stops a little sooner', 'No free cherries', 'He wants another 20% more', 'Swapping gifts costs 1 more tip', 'Only two gifts to choose from', 'Two throws on the last course'];
-const TARGET = [1200, 4500, 8000, 18000, 40000, 76000, 145000, 270000, 480000];
+const TARGET = [2600, 8000, 15000, 34000, 74000, 140000, 260000, 480000, 860000];
 const COURSES = 9, target = n => n <= COURSES ? TARGET[n - 1] : Math.round(Array.from({ length: n - COURSES }, (_, i) => 1.7 + i * .15).reduce((a, b) => a * b, TARGET[COURSES - 1]) / 1000) * 1000;
 
 let uid = 1;
@@ -180,7 +180,7 @@ const K = {
         const x0 = w.x, z0 = w.z, ox = w.dx, oz = w.dz, c = K.cast(s, x0, z0, ox, oz, true), h = Math.min(left, c.t, .12), b = c.t <= h + 1e-9; w.x += ox * h; w.z += oz * h; left -= h; if (b) { const k = 2 * (w.dx * c.nx + w.dz * c.nz); w.dx -= k * c.nx; w.dz -= k * c.nz; w.x += c.nx * .004; w.z += c.nz * .004; }
         K.touch(s, w, x0, z0, ox, oz, b); if (b) K.knock(s, w, c, x0, z0); K.pads(s, w);
       }
-      w.v -= drag * DT * (w.goo ? 5.5 : 1) * (s.t > 13 ? 1 + (s.t - 13) * .5 : 1); w.cool = Math.max(0, w.cool - DT);
+      w.v -= drag * DT * (w.goo ? 5.5 : 1) * (s.t > 14 ? 1 + (s.t - 14) * .6 : 1); w.cool = Math.max(0, w.cool - DT);
       if (big) for (const q of s.list) if (!q.dead && !q.spice) { const ex = w.x - q.x, ez = w.z - q.z, d = Math.hypot(ex, ez); if (d < 2.4 && d > .2) { q.vx += ex / d * big * 9 * DT / Math.sqrt(q.A + .2); q.vz += ez / d * big * 9 * DT / Math.sqrt(q.A + .2); q.still = 0; } }
       if (w.v < STOP) { s.wheels.splice(s.wheels.indexOf(w), 1); s.ev.push({ k: 'stop', x: w.x, z: w.z, main: w.main }); if (w.main) s.px = Math.max(-W + .7, Math.min(W - .7, w.x)); }
     }

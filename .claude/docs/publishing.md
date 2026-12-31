@@ -1,8 +1,8 @@
 # Publishing
 
 ## GitHub Pages
-`.github/workflows/pages.yml` builds the page and publishes `index.html`, `assets/`, `icons/`, `sw.js` and the manifest on every push to `main`.
-Once, in the repository: **Settings → Pages → Source: GitHub Actions**. A private repository needs a paid GitHub plan for Pages.
+The page is https://coquerao.github.io/Reginald/ and GitHub serves it straight from the top folder of `main`, so `index.html` must be rebuilt and committed with every change.
+Setting (once): **Settings → Pages → Deploy from a branch → main, / (root)**. `.nojekyll` keeps GitHub from processing the files.
 Address: https://coquerao.github.io/Reginald/
 
 ## Docker (local, or next to Toy Trucker)

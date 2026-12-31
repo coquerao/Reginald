@@ -29,22 +29,23 @@ def cat(a,sr,pitch=1.22,purr=.5,gr=.25):
     return a/np.abs(a).max()*.9
 import json, re
 L=json.loads(subprocess.check_output(['node','-e',f"console.log(JSON.stringify(require('{SITE}/src/lines.js')))"]))
-MOOD={'rage':(1.08,1.12),'laugh':(1.0,1.32),'streak':(1.08,1.3),'feast':(1.08,1.3),'swat':(1.1,1.28),'half':(.98,1.26),'lose':(.92,1.16),'wow':(1.05,1.28),'king':(.88,1.2),'idle':(.85,1.18),'wake':(1.1,1.28),'intro':(1.0,1.22),'lesson':(1.0,1.22)}
+MOOD={'rage':(1.08,1.12),'laugh':(1.0,1.32),'streak':(1.08,1.3),'feast':(1.08,1.3),'swat':(1.1,1.28),'half':(.98,1.26),'lose':(.92,1.16),'wow':(1.05,1.28),'king':(.88,1.2),'idle':(.85,1.18),'wake':(1.1,1.28),'intro':(.92,1.17),'lesson':(.95,1.17)}
 W=json.loads(subprocess.check_output(['node','-e',f"console.log(JSON.stringify(require('{SITE}/src/wardrobe.js')))"]))
 jobs=[(k,i,t,'r') for k,a in L['LINES'].items() for i,t in enumerate(a)]+[('t_'+k,i,t,'r') for k,a in L['TASTES'].items() for i,t in enumerate(a)]+[('o_'+k,0,t,'r') for k,t in L['TOYS'].items()]+[('q_'+k,i,t,'q') for k,a in L['SQUEAKS'].items() for i,t in enumerate(a)]
 jobs+=[(f'w_{s}_{k}_',0,v['t'],'r') for s,g in W['WARDROBE'].items() for k,v in g['list'].items()]+[('f_'+k,i,t,'r') for k,a in W['FITTING'].items() for i,t in enumerate(a)]
+jobs+=[(f's_{k}_{e}',0,v[e],'r') for k,v in W['SHAPE'].items() for e in('lo','hi')]+[('g_'+k,i,t,'r') for k,a in W['STAGE'].items() for i,t in enumerate(a)]
 os.makedirs(SITE+'/assets/sound/say',exist_ok=True); out={}; old={}
 try: old=json.loads(open(SITE+'/src/voice.js').read().split('=',1)[1].rsplit(';',1)[0])
 except Exception: pass
 def spoken(t):
-    t=re.sub(r'\b[A-Z]{2,}\b',lambda m:m.group(0).capitalize(),t).replace('’',"'").replace('…',', ').replace('?!','?').replace('Ptoo.','Puh too!').replace('Purr-fect','Purrfect')
+    t=re.sub(r'\b[A-Z]{2,}\b',lambda m:m.group(0).capitalize(),t).replace('’',"'").replace('…',', ').replace('?!','?').replace('Ptoo.','Puh too!').replace('Purr-fect','Purrfect').replace('I am Sir Reginald','I am Sir, Reginald')
     return re.sub(r'\bHa ha ha!','Hah, hah, hah, hah!',re.sub(r'\bHa ha!','Hah, hah, hah!',t)).replace('Hee hee!','Hee, hee, hee!')
 for n,(k,i,t,who) in enumerate(jobs):
     f=f'{k}{i}'; p=f'{SITE}/assets/sound/say/{f}.mp3'
     if os.path.exists(p) and old.get(t,{}).get('f')==f: out[t]=old[t]; continue
     sp,pi=MOOD.get(k,MOOD.get({'rage':'rage','laugh':'laugh','dance':'streak','cry':'king','sad':'king','joy':'half'}.get(next((v['f'] for g in W['WARDROBE'].values() for v in g['list'].values() if v['t']==t),''),''),(.96,1.2))); a,sr=tts(spoken(t),'bm_fable' if who=='r' else ('bf_emma' if i%2 else 'bf_lily'),sp if who=='r' else 1.0)
     e=env(a,sr,20); on=np.where(e>e.max()*.02)[0]; a=a[max(0,on[0]-int(.02*sr)):on[-1]+int(.06*sr)]
-    if who=='r': b=cat(a,sr,pi)
+    if who=='r': b=cat(a,sr,pi,.22,.08) if k in('intro','lesson') else cat(a,sr,pi)
     else: b=ff(a/np.abs(a).max()*.8,sr,f'asetrate={int(sr*1.75)},aresample={sr},atempo=0.72,highpass=f=250,alimiter=limit=.9'); b/=np.abs(b).max()
     b=b*.9; b[-int(.03*sr):]*=np.linspace(1,0,int(.03*sr)); sf.write('/tmp/say.wav',b,sr); subprocess.run(['ffmpeg','-y','-loglevel','error','-i','/tmp/say.wav','-ac','1','-ar','24000','-b:a','48k',p],check=True)
     e=env(b,sr,45); h=sr//24; m=''.join(str(int(min(3,max(0,round((e[min(len(e)-1,j*h+h//2)]/e.max())**.7*3.4-.35))))) for j in range(max(1,len(b)//h))); out[t]={'f':f,'d':round(len(b)/sr,2),'m':m}; print(n+1,'/',len(jobs),f,round(len(b)/sr,2),flush=True)

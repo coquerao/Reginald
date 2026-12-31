@@ -1,6 +1,6 @@
 // Everything Sir Reginald (and the desserts) can say. tools/voice.py records each line, so change a text here and record again.
 const LINES = {
-  intro: ['Bet you can’t cut it perfectly in half.', 'Fifty-fifty, chef. Nobody ever manages.', 'Cut it straight. I brought a ruler.', 'Crooked cuts make me cry. Go on, then.'],
+  intro: ['Good evening. I am Sir Reginald. And I am very hard to please.', 'I bet you can’t cut one cake exactly in half.', 'You again? Good. I’m starving. Impress me.', 'Straight cuts, please. My eyes are watching. Both of them.'],
   lesson: ['I am Sir Reginald. You cut, I eat. Pull the wheel back, and let go. Pull further to throw harder.', 'Cut a dessert exactly in half, and your score multiplies. I adore symmetry. It’s all I adore.', 'You get three throws to fill that bar. And when the wheel comes near me, tap! I’ll hit it back. I am very sporty.'],
   hello: ['You again. Fine. Amaze me.', 'I have eaten in palaces. This is not one.', 'I skipped breakfast for this. And second breakfast.'],
   half: ['Fifty-fifty. I felt something.', 'Twins! Beautiful twins!', 'So straight I could cry.', 'Put that in a museum. After I eat it.', 'Purr-fect. I’ve waited years to say that.', 'Symmetry! Quick, hold my monocle.', 'Equal! My own mother never shared this fairly.'],
