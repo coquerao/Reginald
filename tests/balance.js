@@ -1,4 +1,4 @@
-const fs=require('fs');const K=require('../src/kitchen.js'),B=require('./bot.js');const T=process.argv[2].split(',').map(Number);const q=(a,p)=>a.slice().sort((x,y)=>x-y)[Math.floor(p*(a.length-1))];
+const fs=require('fs');const K=require('../src/kitchen.js'),B=require('./bot.js');const T=(process.argv[2]||require('fs').readFileSync(__dirname+'/../src/kitchen.js','utf8').match(/TARGET = \[([^\]]*)/)[1]).split(',').map(Number);const q=(a,p)=>a.slice().sort((x,y)=>x-y)[Math.floor(p*(a.length-1))];
 // swap the targets in without touching the file
 const next0=K.next;K.next=s=>{next0(s);const n=s.course;s.target=(n<=9?T[n-1]:T[8]*2.1**(n-9))*(s.rep>=5?1.44:s.rep?1.2:1)};if(process.argv[4])K.FRESH=+process.argv[4];
 const P={random:[{sw:.25,n:0,spin:'rand'},50],casual:[{sw:.45,n:2,noise:.06},50],decent:[{sw:.65,n:5,noise:.03,pick:'smart'},24],expert:[{sw:.85,n:10,noise:.01,pick:'smart'},+process.argv[3]||8]};

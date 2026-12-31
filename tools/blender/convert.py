@@ -6,4 +6,6 @@ for f in glob.glob(S + '/hi_*.png'):
     if not cloth: im = im.resize((760, 807), 3)
     im.save(f"{O}/{'w_' + n[3:] if cloth else 'cat_' + n}.webp", quality=86, method=6, alpha_quality=92)
 for n in ('shop', 'garden', 'royal', 'ice', 'moon'):
+    if os.path.exists(f'{S}/t_{n}.png'): Image.open(f'{S}/t_{n}.png').convert('RGB').resize((700, 1160), 3).save(f'{O}/t_{n}.jpg', quality=88)
+for n in ('shop', 'garden', 'royal', 'ice', 'moon'):
     if os.path.exists(f'{S}/s_{n}.png'): Image.open(f'{S}/s_{n}.png').convert('RGB').resize((1440, 1440), 3).save(f'{O}/s_{n}.jpg', quality=86)

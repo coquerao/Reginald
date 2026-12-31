@@ -35,7 +35,7 @@ jobs=[(k,i,t,'r') for k,a in L['LINES'].items() for i,t in enumerate(a)]+[('t_'+
 jobs+=[(f'w_{s}_{k}_',0,v['t'],'r') for s,g in W['WARDROBE'].items() for k,v in g['list'].items()]+[('f_'+k,i,t,'r') for k,a in W['FITTING'].items() for i,t in enumerate(a)]
 jobs+=[(f's_{k}_{e}',0,v[e],'r') for k,v in W['SHAPE'].items() for e in('lo','hi')]+[('g_'+k,i,t,'r') for k,a in W['STAGE'].items() for i,t in enumerate(a)]
 jobs+=[('n_'+k,i,t,'r') for k,a in L['NOISES'].items() for i,t in enumerate(a)]
-MOOD.update({'n_laugh':(1.12,1.34),'n_cry':(.92,1.30),'n_rage':(1.0,1.02),'n_dance':(1.1,1.3),'n_yawn':(.72,1.12),'n_jump':(1.05,1.4),'n_spin':(1.05,1.4),'n_effort':(1.0,1.1),'n_sulk':(.95,1.1),'n_belly':(.8,1.15),'n_scratch':(.85,1.25)})
+MOOD.update({'n_hit':(1.25,1.34),'g_hit2':(1.1,1.2),'g_hit3':(1.1,1.14),'g_ko':(.78,1.16),'n_laugh':(1.12,1.34),'n_cry':(.92,1.30),'n_rage':(1.0,1.02),'n_dance':(1.1,1.3),'n_yawn':(.72,1.12),'n_jump':(1.05,1.4),'n_spin':(1.05,1.4),'n_effort':(1.0,1.1),'n_sulk':(.95,1.1),'n_belly':(.8,1.15),'n_scratch':(.85,1.25)})
 os.makedirs(SITE+'/assets/sound/say',exist_ok=True); out={}; old={}
 try: old=json.loads(open(SITE+'/src/voice.js').read().split('=',1)[1].rsplit(';',1)[0])
 except Exception: pass

@@ -1,0 +1,3 @@
+const $=s=>document.querySelector(s); const sv=G.save.d||G.save; sv.met=sv.told=sv.t1=sv.t2=sv.t3=sv.t4=1;sv.runs=1; $('#wake').click(); await nap(100); $('#wake').click(); await nap(400); G.dev.tour(0); await nap(900); let g=0; while(G.dev.mode!=='aim'&&g++<200){await nap(15);adv(.35)} adv(5); document.querySelectorAll('.mis').forEach(e=>e.remove()); $('#bub').classList.remove('on'); Object.assign(sv.look,{feet:'skates'}); G.cat.dress(sv.look);
+const T=[['knock',2.8,.8],['knock',2.8,1.6],['splat',3,.5],['splat',3,.8],['splat',3,1.4],['splat',3,2.1],['drum',2.8,1.3],['wave',2,.5]]; let i=0;
+for(const [n,d,t] of T){ G.cat.stop(); adv(1.2); G.cat.do(n,d); G.play.reset(); G.cat.do(n,d); adv(t); await snap('k'+String(i++).padStart(2,'0')); } return i

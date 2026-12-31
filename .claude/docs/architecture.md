@@ -22,12 +22,19 @@ src/*.js + style.css + template.html ──tools/build.py──▶ index.html + 
 | `don.js` | getting dressed (`G.cat.don`): key poses for each kind of clothing, with the thing in his paws |
 | `shelf.js` | made by `tools/make_shelf.py`: where each piece of clothing is in `assets/img/shelf.webp` |
 | `buddies.js` | eyes and mouths on freshly cut halves |
-| `props.js` | the five places, their light, the obstacles, the silver dish cover (`G.set`) |
+| `props.js` | the five places, their light, the table (its top is the picture `assets/img/t_PLACE.jpg`, its frame is built in 3D by `FRAME`), the obstacles, the silver dish cover (`G.set`) |
 | `stage.js` | the small theatre with its own camera (`G.stage`), used by the opening scene and the dressing room |
 | `dressing.js` | the dressing room (`G.dressing`): shelves, shape sliders, spinning and touching him, runway, bath, photo, surprise |
+| `play.js` | he plays with the player at the table (`G.play`): taps, strokes, comments on the aim, tricks while you think |
 | `game.js` | screens, input, the camera close-up, a run, the tour, the opening scene, the main loop |
 
 Each file wraps itself in `{ }`; the shared names are `Kitchen`, `LINES`, `TASTES`, `WARDROBE`, `VOICE`, `ICON`, `T` (three.js), `G`, `A`, `$`.
+
+## The camera at the table
+
+`G.fit` in game.js works out the tilt and distance for every screen shape, so the table's near corners touch both sides of the screen and the throws sit
+right under it. `G.cat.fit` then makes him as big as the space between the score and the table allows. The place pictures (`s_PLACE.jpg`) hold no table.
+For tricks at the glass he has a channel `loom` (0 behind the table, 1 filling the screen).
 
 ## One throw
 

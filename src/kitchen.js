@@ -1,7 +1,7 @@
 // The rules and physics of the game, with no drawing or sound, so that thousands of runs can be tested on their own.
 (function (root) {
 const rng = s => { let a = s | 0; const f = () => { a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; f.get = () => a; f.set = v => { a = v; }; return f; };
-const W = 3.1, D = 5.8, WR = .30, DT = 1 / 90, VMIN = 12, VMAX = 29, VCAP = 34, DRAG = 3.85, STOP = 2.8, GRAZE = .20;
+const W = 3.5, D = 5.8, WR = .30, DT = 1 / 90, VMIN = 12, VMAX = 29, VCAP = 34, DRAG = 3.85, STOP = 2.8, GRAZE = .20;
 const ngon = (n, r, o = 0) => Array.from({ length: n }, (_, i) => [r * Math.cos(o + i * 2 * Math.PI / n), r * Math.sin(o + i * 2 * Math.PI / n)]);
 const KIND = {
   jelly: { P: ngon(20, .80), pts: 8, tag: 'sweet', h: .95 }, melon: { P: ngon(22, .98), pts: 7, tag: 'fruit', h: 1.05 }, cake: { P: ngon(20, .84), pts: 10, tag: 'cake', h: .9 },
@@ -33,9 +33,9 @@ const WHEELS = {                                                       // what y
 const SCENES = ['shop', 'garden', 'royal', 'ice', 'moon'];
 // things on the table, pinball style. Each set only appears from the course given by `from`.
 const SETS = [
-  { from: 2, o: [['bump', 0, -2.6, .46]] }, { from: 2, o: [['bump', -1.6, -2.9, .42], ['bump', 1.6, -2.9, .42]] }, { from: 3, o: [['bump', 0, -4.0, .42], ['bump', -1.25, -2.6, .42], ['bump', 1.25, -2.6, .42]] }, { from: 2, o: [['fast', -2.45, -.4, .5], ['fast', 2.45, -.4, .5]] }, { from: 3, o: [['bar', -2.95, .9, -1.95, 2.1], ['bar', 2.95, .9, 1.95, 2.1]] },
-  { from: 3, o: [['goo', 0, .4, .95]] }, { from: 4, o: [['bar', -1.0, -.7, 1.0, -.7]] }, { from: 4, o: [['bar', -2.3, -.6, -1.1, -1.6], ['bar', 1.1, -1.6, 2.3, -.6]] }, { from: 4, o: [['fast', 0, -4.6, .5]] }, { from: 5, o: [['mill', 0, -1.2, 1.15, 1.7]] }, { from: 5, o: [['warp', -2.35, 2.2, .46, 1], ['warp', 2.35, -4.7, .46, 0]] },
-  { from: 6, o: [['goo', -1.8, -4.3, .8], ['goo', 1.8, -4.3, .8]] }, { from: 6, o: [['mill', -1.7, .4, .85, -2.1], ['mill', 1.7, .4, .85, 2.1]] }, { from: 6, o: [['bump', -2.2, -4.7, .4], ['bump', 2.2, -4.7, .4], ['bump', 0, 1.6, .4]] }
+  { from: 2, o: [['bump', 0, -2.6, .46]] }, { from: 2, o: [['bump', -1.8, -2.9, .42], ['bump', 1.8, -2.9, .42]] }, { from: 3, o: [['bump', 0, -4.0, .42], ['bump', -1.25, -2.6, .42], ['bump', 1.25, -2.6, .42]] }, { from: 2, o: [['fast', -2.8, -.4, .5], ['fast', 2.8, -.4, .5]] }, { from: 3, o: [['bar', -3.35, .9, -2.3, 2.1], ['bar', 3.35, .9, 2.3, 2.1]] },
+  { from: 3, o: [['goo', 0, .4, .95]] }, { from: 4, o: [['bar', -1.1, -.7, 1.1, -.7]] }, { from: 4, o: [['bar', -2.6, -.6, -1.3, -1.6], ['bar', 1.3, -1.6, 2.6, -.6]] }, { from: 4, o: [['fast', 0, -4.6, .5]] }, { from: 5, o: [['mill', 0, -1.2, 1.15, 1.7]] }, { from: 5, o: [['warp', -2.7, 2.2, .46, 1], ['warp', 2.7, -4.7, .46, 0]] },
+  { from: 6, o: [['goo', -2.0, -4.3, .85], ['goo', 2.0, -4.3, .85]] }, { from: 6, o: [['mill', -1.9, .4, .95, -2.1], ['mill', 1.9, .4, .95, 2.1]] }, { from: 6, o: [['bump', -2.5, -4.7, .4], ['bump', 2.5, -4.7, .4], ['bump', 0, 1.6, .4]] }
 ];
 const HOWMANY = [0, 0, 1, 2, 2, 2, 3, 3, 3, 3], TOY = { shop: ['goo'], garden: ['bump'], royal: ['bar'], ice: ['warp', 'fast'], moon: ['mill'] }, KNOWN = [[], [], ['bump'], ['bar', 'bump'], ['warp', 'fast', 'bar', 'bump'], ['mill', 'warp', 'fast', 'bar', 'bump']];   // each place brings its own toy
 // two gifts that make something neither could do alone
@@ -44,7 +44,7 @@ const RECIPES = {
   hole: { n: 'The Black Hole', a: 'magnet', b: 'whisk', d: 'A spin pulls everything nearby in, then bursts it' }, midas: { n: 'The Golden Touch', a: 'gold', b: 'syrup', d: 'After you cut gold, the next 6 cuts are gold too' }, pack: { n: 'The Pack', a: 'split', b: 'hound', d: 'Every new wheel hunts down a whole dessert' }, inferno: { n: 'The Inferno', a: 'chain', b: 'bite', d: 'Bite-size bursts are twice as wide' }, matinee: { n: 'The Matinee', a: 'spin', b: 'refill', d: 'Every spin adds +4 mult' }
 };
 const REPS = ['An ordinary evening', 'He wants 20% more', 'A whim every second course', 'Your wheel stops a little sooner', 'No free cherries', 'He wants another 20% more', 'Swapping gifts costs 1 more tip', 'Only two gifts to choose from', 'Two throws on the last course'];
-const TARGET = [2600, 8000, 15000, 34000, 74000, 140000, 260000, 480000, 860000];
+const TARGET = [2400, 7500, 14000, 32500, 70000, 132000, 246000, 456000, 830000];
 const COURSES = 9, target = n => n <= COURSES ? TARGET[n - 1] : Math.round(Array.from({ length: n - COURSES }, (_, i) => 1.7 + i * .15).reduce((a, b) => a * b, TARGET[COURSES - 1]) / 1000) * 1000;
 
 let uid = 1;
@@ -80,7 +80,7 @@ const K = {
   did(s, t, v = 1, most = false) { const one = (m, goal) => { if (!m || m.done || m.t !== t) return; m.have = most ? Math.max(m.have, v) : m.have + v; if (m.have >= m.n) { m.have = m.n; m.done = true; s.ev.push({ k: goal ? 'star' : 'mission', g: m }); } else s.ev.push({ k: 'step' }); }; one(s.mission); if (s.goals) for (const g of s.goals) one(g, 1); },
 
   lay(s) {
-    if (s.easy && s.course === 1 && !s.batch) { s.batch = 1; s.list = [['orange', 0, 2.5], ['cake', 0, -.1], ['jelly', 0, -2.7], ['jelly', -1.95, 1.5], ['cake', 1.95, 1.4], ['orange', -2, -1.3], ['orange', 2, -1.3], ['cake', -1.95, -3.9], ['jelly', 1.95, -3.9]].map(([k, x, z]) => piece(k, KIND[k].P, x, z, x)); return; }   // the very first table: three desserts lined up
+    if (s.easy && s.course === 1 && !s.batch) { s.batch = 1; s.list = [['orange', 0, 2.5], ['cake', 0, -.1], ['jelly', 0, -2.7], ['jelly', -2.2, 1.5], ['cake', 2.2, 1.4], ['orange', -2.3, -1.3], ['orange', 2.3, -1.3], ['cake', -2.2, -3.9], ['jelly', 2.2, -3.9]].map(([k, x, z]) => piece(k, KIND[k].P, x, z, x)); return; }   // the very first table: three desserts lined up
     const n = s.course, R = rng(s.seed * 7919 + n * 131 + s.batch * 17); s.batch++; s.list = []; const kinds = ['jelly', 'orange', 'cake', 'melon', 'macaron', 'brownie'].slice(0, Math.min(6, 2 + n)), count = Math.min(13, Math.max(5, 11 - Math.ceil(n / 2) - (s.obs.length > 4 ? 1 : 0)) + 2 * K.has(s, 'helping') - K.has(s, 'polish')), put = (r, top) => { for (let t = 0; t < 300; t++) { const x = (R() * 2 - 1) * (W - r - .15), z = -D + r + .15 + R() * (2 * D - 2 * r - (top ? 2.0 : 1.7)); if (K.clear(s, x, z, r) && s.list.every(q => Math.hypot(q.x - x, q.z - z) > (q.r + r) * (t < 150 ? 1.12 : .98))) return [x, z]; } return null; };
     const jobs = []; for (let i = 0; i < count; i++) jobs.push(kinds[i < kinds.length && n > 2 ? i : R() * kinds.length | 0]); jobs.sort((a, b) => KIND[b].P[0][0] - KIND[a].P[0][0]); jobs.forEach((k, i) => { const big = Math.max(...KIND[k].P.map(p => Math.hypot(...p))), at = put(big, true); if (at) { const q = piece(k, KIND[k].P, at[0], at[1], k === 'brownie' ? R() * 3 : R() * 6.28); if (s.whim === 'frozen') q.ice = 1; s.list.push(q); } });
     for (let g = 0; g < K.has(s, 'gold'); g++) { const c = s.list.filter(q => !q.gold); if (c.length) c[R() * c.length | 0].gold = 1; }

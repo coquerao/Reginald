@@ -1,9 +1,9 @@
 @font-face{font-family:"Lilita One";src:url(assets/fonts/lilita.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Nunito;src:url(assets/fonts/nunito.woff2) format("woff2");font-weight:200 1000;font-display:swap}
 :root{color-scheme:dark;--t:env(safe-area-inset-top,0px);--b:env(safe-area-inset-bottom,0px);--ink:#2a0f22;--cream:#fff6e6;--pink:#ff3f74;--gold:#ffc93c;--blue:#2f9bff;--red:#ff4a4a}
-*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+*{touch-action:pan-x pan-y;box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none;background:#2a1118;color:#fff;font:800 16px/1.35 Nunito,system-ui,sans-serif;-webkit-user-select:none;user-select:none}
-[hidden]{display:none!important}button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation}button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+[hidden]{display:none!important}button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 b,h1,h2,output,.go,#goal,#combo{font-family:"Lilita One",Nunito,sans-serif;font-weight:400}h1,h2,p{margin:0}
 #bg{position:fixed;inset:-40px;background:url(assets/img/s_shop.jpg) center/cover;filter:blur(24px) brightness(.55)}
 #stage{position:fixed;top:0;bottom:0;left:50%;translate:-50% 0;overflow:hidden}

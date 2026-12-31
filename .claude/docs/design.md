@@ -19,6 +19,14 @@ cheering twins, and every third one makes Reginald dance. Crooked cuts get laugh
 | **Today's table** | the same Endless dinner for everybody that day; the first try counts |
 | **Dressing room** | 92 things to wear, which he puts on himself. What he puts on stays on, in every game. 75 are free; 17 special pieces are locked until bought with coins, and a locked piece never goes on. (Trying on things that quietly vanished later felt like a bug.) He may love it, cry, refuse, hide, dodge, swap it or sneeze it off. |
 
+## He plays with you
+- **At the table** (`play.js`): while you think he splats against the glass, knocks on the screen, hides and pops up, nudges a dessert (it only wobbles), starts a
+  staring contest, drums his paw. Aim at him hard and he ducks; find a gold line and he begs you to let go; take too long or back out and he says so.
+  A touch stops any trick at once, so he never gets in the way of a throw.
+- **Taps** work at the table and in the dressing room, with several fingers, even while he is busy: he is pushed away from the finger at once. 3 in a row
+  surprise him, 7 make him threaten ("Stop! I'll disqualify you!"), 12 make him furious, 16 knock him out with stars, and he gets up again. It stays cartoonish.
+- **A long touch** is a stroke: he purrs and denies it. His eyes follow the finger.
+
 Each place brings its own toy: garden bumpers, royal walls, ice pads and portals, moon spinning arms. Syrup appears later.
 
 ## Balance goals (Endless dinner, `node tests/balance.js`)

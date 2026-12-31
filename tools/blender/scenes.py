@@ -1,9 +1,10 @@
-# Five dining spots for Sir Reginald, all seen by the game's camera. The tray's inside is 6.2 wide and 11.6 deep, floor at 0.
+# Five dining spots for Sir Reginald. `scenes.py PLACE` renders the place without its table (s_PLACE); with TOP=1 it renders
+# only the table top, seen from straight above (t_PLACE). The game builds the table itself in 3D. Inside: 7 wide, 11.6 deep, floor at 0.
 import sys, os, math as mm; MODE=sys.argv[1]; QQ=sys.argv[2] if len(sys.argv)>2 else '1'; sys.argv=[sys.argv[0],'A',QQ]
 src=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'pjel.py')).read(); head=src.split('if not B:\n',1)[0]; a,b=head.split('# ----- room'); room,cc=b.split('# ----- Sir Reginald')
 HD={'shop':('hall',.55,1.2),'garden':('night',.35,.4),'royal':('hall',.35,2.4),'ice':('dawn',.55,1.0),'moon':('night',.3,2.0)}[MODE]
 exec(a.replace("preset('hall',.55,rot=1.2)","preset('%s',%f,rot=%f)"%HD)+'pal=["#ff8fb1","#ffd27a","#9fe0c0","#f7efe4","#c98a5a","#ff6f61","#b9a5ff","#7a3f28"]; gm=[G(c,.35,sss=.2,coat=.4).m for c in pal]\n'+cc)
-R=random.Random(11); W,D=3.1,5.8
+R=random.Random(11); W,D=3.5,5.8; TOP=os.environ.get('TOP')
 def rim(m,r=.17,h=.62,z=.06,bev=.13):
     for x,y,sx,sy in((0,D+r,2*W+.62,.3),(0,-D-r,2*W+.62,.3),(W+r,0,.3,2*D+.62),(-W-r,0,.3,2*D+.62)): box(sx,sy,h,m,(x,y,z),bevel=bev,seg=6)
 def corners(m,s=.27,z=.32): [ball(s,m,(sx*(W+.17),sy*(D+.17),z),sub=4) for sx in(-1,1) for sy in(-1,1)]
@@ -32,12 +33,12 @@ if MODE=='shop':
     area((-9,-6,14),(0,0,0),5,2600,'#ffe9cf'); area((10,-2,10),(0,1,0),4,1300,'#ffb3cf'); area((-6,13,10),(0,5,0),5,1200,'#9fdcff'); area((0,-14,6),(0,0,0),6,350,'#fff2e0'); FG=('#6a3a2a',.10)
 if MODE=='garden':
     g=G('#1d4a2a',.95); n=g.noise(1.4,8,.65,.5); g.set('Base Color',g.ramp(n,[(.25,'#16402a'),(.5,'#2c7038'),(.75,'#4c9444')])); g.bump(g.noise(9,6),.8,.12); box(60,60,.5,g.m,(0,6,-.62))
-    f=G('#2a1f5e',.42,coat=.5); n=f.noise(3,6,.6,.4,co=f.coord('Object',(1,.12,1))); f.set('Base Color',f.ramp(n,[(.3,'#2a2350'),(.6,'#3a3170'),(.85,'#4a3f8a')])); f.bump(n,.2,.02); floor(f); [box(.03,2*D+.1,.02,G('#15103a',.6).m,(x,0,.0)) for x in(-2.07,-1.03,0,1.03,2.07)]
+    f=G('#2a1f5e',.42,coat=.5); n=f.noise(3,6,.6,.4,co=f.coord('Object',(1,.12,1))); f.set('Base Color',f.ramp(n,[(.3,'#2a2350'),(.6,'#3a3170'),(.85,'#4a3f8a')])); f.bump(n,.2,.02); floor(f); [box(.03,2*D+.1,.02,G('#15103a',.6).m,(x,0,.0)) for x in(-2.33,-1.17,0,1.17,2.33)]
     st=glowm('#ffe9a0',1.5); mo=G('#f3d98a',.35,emit=.35,ecol='#ffe9a0').m
     pts=[(1.25*mm.cos(a),1.25*mm.sin(a)) for a in [k*mm.pi/40 for k in range(-28,29)]]; inn=[(.52+1.0*mm.cos(a),1.0*mm.sin(a)) for a in [k*mm.pi/40 for k in range(-24,25)]]
     cres=[(-x,y+1.2) for x,y in pts]; cin=[(-x+1.0,y+1.2) for x,y in inn]; n_=min(len(cres),len(cin)); mesh([(cres[int(k*(len(cres)-1)/(n_-1))][0],cres[int(k*(len(cres)-1)/(n_-1))][1],.006) for k in range(n_)]+[(min(cin[k][0],9),cin[k][1],.006) for k in range(n_)],[(k,k+1,n_+k+1,n_+k) for k in range(n_-1)],mo) if 0 else [tube([(.9*mm.cos(a),.9*mm.sin(a)+1.2,.0) for a in [k*mm.pi/24 for k in range(48)]],.02,mo,closed=True),tube([(.78*mm.cos(a),.78*mm.sin(a)+1.2,.0) for a in [k*mm.pi/24 for k in range(48)]],.01,mo,closed=True)]
     def star(x,y,s): mesh([(x,y,.012)]+[(x+(s if k%2==0 else s*.4)*mm.sin(k*mm.pi/5),y+(s if k%2==0 else s*.4)*mm.cos(k*mm.pi/5),.008) for k in range(10)],[(0,k+1,(k+1)%10+1) for k in range(10)],st)
-    star(0,1.2,.5); [star(sx*2.35,y,.2) for sx in(-1,1) for y in(-4.9,4.9)]; [star(sx*x,y,s) for sx in(-1,1) for x,y,s in((1.7,2.9,.12),(2.3,.9,.09),(1.3,-.9,.1),(2.2,-2.3,.14),(.8,-3.4,.1),(1.5,4.4,.1),(.7,3.3,.08))]; star(0,-4.9,.16)
+    star(0,1.2,.5); [star(sx*2.7,y,.2) for sx in(-1,1) for y in(-4.9,4.9)]; [star(sx*x,y,s) for sx in(-1,1) for x,y,s in((1.7,2.9,.12),(2.3,.9,.09),(1.3,-.9,.1),(2.2,-2.3,.14),(.8,-3.4,.1),(1.5,4.4,.1),(.7,3.3,.08))]; star(0,-4.9,.16)
     lg=wood('#4a2c18','#7a5030',(1,1,6)); [cyl(.3,2*D+1.1,lg,(sx*(W+.28),0,.12),(mm.pi/2,0,0),bevel=.05,n=40) for sx in(-1,1)]; [cyl(.3,2*W+1.1,lg,(0,sy*(D+.28),.14),(0,mm.pi/2,0),bevel=.05,n=40) for sy in(-1,1)]
     blade=[G(c,.7,sss=.1).m for c in('#2f7a35','#4c9a3f','#1f5e34','#6db84a')]
     for x,y in out(1500,9.5,-9.5,13.5,.05): h=R.uniform(.25,.75); cyl(R.uniform(.03,.055),h,R.choice(blade),(x,y,-.36+h/2),(R.uniform(-.35,.35),R.uniform(-.35,.35),0),r2=.003,n=5)
@@ -50,11 +51,11 @@ if MODE=='garden':
 if MODE=='royal':
     v=G('#8c0f2a',.75,sheen=.35); n=v.noise(.3,3,.5,.6); v.set('Base Color',v.ramp(n,[(.3,'#5a0718'),(.7,'#8a0e26')])); v.bump(v.noise(.32,2,.4,.7),.8,.5); box(60,60,.5,v.m,(0,6,-.62))
     f=G('#0c1024',.10,coat=1); floor(f); 
-    for k,(w,d) in enumerate(((2.8,5.5),(2.62,5.32))):
+    for k,(w,d) in enumerate(((3.2,5.5),(3.02,5.32))):
         for x,y,sx,sy in((0,d,2*w,.035),(0,-d,2*w,.035),(w,0,.035,2*d),(-w,0,.035,2*d)): box(sx,sy,.02,gold,(x,y,.0))
     for r in(.9,1.0,1.55): ring(r,.016,gold,(0,0,.0),n=96)
     for i in range(12): t_=i*mm.pi/6; tube([(mm.cos(t_)*1.0,mm.sin(t_)*1.0,.0),(mm.cos(t_+.26)*1.3,mm.sin(t_+.26)*1.3,.0),(mm.cos(t_)*1.55,mm.sin(t_)*1.55,.0)],.014,gold,smooth=True)
-    [ring(.42,.016,gold,(sx*2.1,sy*4.8,.0),n=48) for sx in(-1,1) for sy in(-1,1)]
+    [ring(.42,.016,gold,(sx*2.5,sy*4.8,.0),n=48) for sx in(-1,1) for sy in(-1,1)]
     rim(gold,bev=.10); [ball(.13,gold,(sx*(W+.17),-D+i*.58,.40),sub=3) for sx in(-1,1) for i in range(21)]; [ball(.13,gold,(-W+i*.62,sy*(D+.17),.40),sub=3) for sy in(-1,1) for i in range(11)]; corners(G('#c2183c',.05,trans=.4,coat=1).m,.33,.45)
     def cand(x,y,h):
         cyl(.42,.12,gold,(x,y,-.3),bevel=.04); cyl(.1,h,gold,(x,y,-.3+h/2)); ball(.17,gold,(x,y,-.3+h*.5)); cyl(.26,.08,gold,(x,y,-.26+h)); cyl(.13,.8,G('#fff4dc',.5,sss=.5).m,(x,y,.15+h)); ball(.11,glowm('#ffb347',60,'#ffe0a0'),(x,y,.68+h),(1,1,2.1),sub=3); point((x,y,.8+h),170,'#ffb060',.2)
@@ -104,5 +105,13 @@ if MODE=='moon':
     area((-9,-6,13),(0,0,0),4,2100,'#f0f2ff'); area((9,0,9),(0,1,0),4,1000,'#ff7ad9'); area((-7,9,8),(0,4,0),4,900,'#4fd8ff'); area((0,-14,6),(0,0,0),6,260,'#ffe8ff'); FG=('#120a30',.0)
 for o in bpy.data.objects:
     if o.type=='LIGHT' and o.data.type=='AREA' and o.location.y>5: o.visible_glossy=False
-p=mm.radians(60); L=24.6; tgt=(0,.9,.2); cam((0,tgt[1]-L*mm.cos(p),tgt[2]+L*mm.sin(p)),tgt,18/mm.tan(mm.radians(20)),fstop=.55,focus=(0,1,0)); c=bpy.context.scene.camera.data; c.sensor_fit='VERTICAL'; c.sensor_height=36
-shoot('s_'+MODE,spp=34,w=1440,h=1440,mist=(26,16),fog=FG[0],fogs=FG[1],bloom=.07 if MODE!='shop' else .05,expo=.04,sat=1.28,con=1.14)
+bpy.context.view_layer.update()
+from mathutils import Vector
+def inside(o): return all(abs(q.x)<W+.75 and abs(q.y)<D+.75 for q in(o.matrix_world@Vector(b) for b in o.bound_box))
+if not TOP: [bpy.data.objects.remove(o,do_unlink=True) for o in[o for o in bpy.data.objects if o.type in('MESH','CURVE') and inside(o)]]
+if TOP:
+    cam((0,0,30),(0,.001,0),50); c=bpy.context.scene.camera; c.rotation_euler=(0,0,0); c.location=(0,0,30); c=c.data; c.type='ORTHO'; c.sensor_fit='VERTICAL'; c.ortho_scale=2*D
+    shoot('t_'+MODE,spp=40,w=700,h=1160,mist=(100,16),fog=FG[0],fogs=0,bloom=.03,expo=.04,sat=1.28,con=1.14)
+else:
+    p=mm.radians(53); L=33.5; tgt=(0,1.7,0); cam((0,tgt[1]-L*mm.cos(p),L*mm.sin(p)),tgt,18/mm.tan(mm.radians(13.5)),fstop=.55,focus=(0,3,0)); c=bpy.context.scene.camera.data; c.sensor_fit='VERTICAL'; c.sensor_height=36
+    shoot('s_'+MODE,spp=34,w=1440,h=1440,mist=(35,16),fog=FG[0],fogs=FG[1],bloom=.07 if MODE!='shop' else .05,expo=.04,sat=1.28,con=1.14)
