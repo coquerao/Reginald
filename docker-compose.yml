@@ -1,0 +1,14 @@
+# The game on its own at http://localhost:8098 (Toy Trucker uses 8095 to 8097). Run `python3 tools/build.py` first.
+name: reginald
+services:
+  web:
+    image: nginx:1.27-alpine
+    restart: unless-stopped
+    ports: ["127.0.0.1:8098:80"]
+    volumes:
+      - ./deploy/web.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./index.html:/usr/share/nginx/html/index.html:ro
+      - ./sw.js:/usr/share/nginx/html/sw.js:ro
+      - ./manifest.webmanifest:/usr/share/nginx/html/manifest.webmanifest:ro
+      - ./icons:/usr/share/nginx/html/icons:ro
+      - ./assets:/usr/share/nginx/html/assets:ro

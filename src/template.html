@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sir Reginald Is Not Impressed</title>
+<meta name="claude:search" content="A 3D arcade game with run-building, played with one thumb. Launch a pizza wheel so that it ricochets around a tray and slices cakes, melons and jellies into ever more pieces, then pick upgrades between courses to satisfy Sir Reginald, a furious blue cat food critic. It mixes brick-breaker aiming, fruit slicing and roguelike combo building, with jazz music and a daily run.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#5a1034">
+<meta name="description" content="Slice cakes, melons and jellies exactly in half to please a furious cat food critic. A funny 3D arcade game for phones and computers.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<meta property="og:title" content="Sir Reginald Is Not Impressed"><meta property="og:description" content="Can you cut it perfectly in half?"><meta property="og:image" content="assets/share.jpg">
+<style>/*__CSS__*/</style>
+</head>
+<body>
+<div id="bg"></div>
+<div id="stage">
+  <canvas id="view" role="img" aria-label="The dining tray, with Sir Reginald behind it"></canvas>
+  <div id="hud" hidden>
+    <header><button id="pause" class="ic" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M5 7h14M5 12h14M5 17h14"/></svg></button>
+      <div id="goal"><div class="g1"><span id="course">Course 1</span><span id="need">0 / 350</span></div><div class="bar"><b></b><i></i></div><div id="mis"></div></div>
+      <button id="sound" class="ic" aria-label="Turn sound off"><svg viewBox="0 0 24 24"><path d="M4 10v4h4l5 4V6L8 10z"/><path class="w" d="M16.500 9a4 4 0 010 6M19 6.500a8 8 0 010 11"/><path class="x" d="M17 9l5 6M22 9l-5 6"/></svg></button></header>
+    <div id="whim" hidden></div>
+    <div id="items"></div>
+    <div id="bub"></div>
+    <div id="pow"></div>
+    <div id="thumb" hidden><svg viewBox="0 0 60 70"><path d="M22 66c-8-8-14-18-14-24 0-4 5-5 8-1l5 6V12a6 6 0 0112 0v20l14 4c6 2 8 6 7 12l-4 18z" fill="#fff" stroke="#2a0f22" stroke-width="3" stroke-linejoin="round"/></svg></div>
+    <div id="combo"><b></b><span></span></div>
+    <div id="bill"><b class="p">0</b><i>×</i><b class="m">1</b></div>
+    <div id="tray"><div id="throws"></div><div id="tip"></div></div>
+    <p id="coach" hidden></p>
+    <div id="dlg" hidden role="dialog" aria-label="Sir Reginald explains"><p></p><div><button id="skip">Skip</button><span>Tap to go on</span></div></div>
+  </div>
+  <div id="pop"></div>
+  <section id="title"><h1><span>Sir Reginald</span><span>Is Not Impressed</span></h1><div class="go2"><button id="play" class="go">Serve him</button><button id="fresh" hidden>Start a new run</button><div class="four"><button id="mapb">Level map<small></small></button><button id="dressb">Dress Reginald<small></small></button><button id="endless">Endless dinner<small></small></button><button id="daily">Today’s table<small></small></button><button id="wheelb">Your wheel<small></small></button><button id="book">Gift drawer<small></small></button></div><p id="rec"></p></div></section>
+  <section id="shop" hidden><div class="sheet"><p id="quote"></p><h2>Pick a gift from the drawer</h2><div id="cards"></div><div class="two"><button id="reroll"></button><button id="extra"></button></div><div id="nextc"></div></div></section>
+  <section id="end" hidden><div class="sheet"><div id="paper"><div class="mast"><span>The Morning Whisker</span></div><h2 id="headl"></h2><div class="pic"><img id="photo" alt="Sir Reginald"><p><span id="endt"></span><br><span id="kilos"></span></p></div><p id="headn"></p></div><p id="endk"></p><output id="endscore">0</output><p id="endbest"></p><p id="plates"></p><div id="facts"></div><button id="missed" hidden>Show me the throw I missed</button><p id="missnote" hidden></p><div id="feat" hidden></div><div id="nextfeat"></div><button id="again" class="go">Again!</button><div class="two"><button id="copy">Copy my result</button><button id="homeb">Title</button></div></div></section>
+  <section id="drawer" hidden><div class="sheet"><h2>Kitchen drawer</h2><p id="dcount"></p><div id="dlist"></div><h2 id="rcount"></h2><div id="rlist"></div><button id="dclose" class="go">Close</button></div></section>
+  <section id="wheels" hidden><div class="sheet"><h2>Choose your wheel</h2><div id="wlist"></div><div id="rep" hidden><button id="repm" aria-label="Lower reputation">−</button><div><b id="repn"></b><span id="repd"></span></div><button id="repp" aria-label="Raise reputation">+</button></div><button id="wclose" class="go">Done</button></div></section>
+  <section id="crown" hidden><div class="sheet"><h2>He is impressed</h2><p class="q">“I… I am… impressed. Don’t make it weird.”</p><p id="crownp"></p><button id="bow" class="go">Take a bow</button><div class="two"><button id="onward">Keep feeding him</button></div></div></section>
+  <section id="map" hidden><div class="sheet"><h2>The Grand Tour</h2><p id="mapn"></p><div id="maps"></div><button id="mclose" class="go">Close</button></div></section>
+  <section id="lvl" hidden><div class="sheet"><h2 id="lvlt"></h2><p id="lvln"></p><div id="lvls"></div><p id="lvlc"></p><button id="lnext" class="go">Next level</button><button id="lagain">Try again</button><div class="two"><button id="lmap">Level map</button><button id="ldress">Dress Reginald</button></div></div></section>
+  <section id="closet" hidden><p id="ctalk"></p><p id="chint" hidden>Tap him to put it on!</p><div class="rack"><div class="chead"><b>Dressing room</b><span id="ccoins"></span></div><div id="ctabs"></div><div id="crack"></div><button id="cbuy" class="go" hidden></button><div class="two"><button id="cpick">Let him choose</button><button id="cdone">Done</button></div></div></section>
+  <section id="wake" hidden><div class="gaze"><i></i><i></i></div><p>Tap to wake him</p></section>
+  <section id="menu" hidden><div class="sheet"><h2>Your gifts</h2><div id="glist"></div><button id="resume" class="go">Keep playing</button><div class="two"><button id="explain">Explain it again</button><button id="leave">Save and leave</button></div><button id="steady" class="lite">Steady arm: off</button><button id="quit">Give up this run</button></div></section>
+  <div id="flash"></div>
+</div>
+<canvas id="confetti"></canvas>
+<div id="loading"><i></i><span>Laying the table</span></div>
+<p id="live" aria-live="polite"></p>
+<script src="assets/three.min.js"></script>
+<script>
+/*__GAME__*/
+</script>
+</body>
+</html>
