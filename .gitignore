@@ -1,0 +1,13 @@
+__pycache__/
+.env
+app/node_modules/
+app/www/
+app/ios/
+app/android/
+.claude/settings.local.json
+*.onnx
+*.sf2
+*.exr
+*.p8
+*.jks
+.DS_Store
