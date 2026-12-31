@@ -1,0 +1,1 @@
+const $=s=>document.querySelector(s); await nap(300); adv(.4); await snap('0dark'); $('#wake').click(); await nap(500); adv(.55); await snap('1eyes'); adv(.8); await snap('2eyes'); adv(1.3); await snap('3hello'); adv(1.7); await snap('4bow'); adv(2.6); await snap('5close'); adv(1.4); await snap('6dare'); return [G.dev.mode, $('#wake p').textContent]
