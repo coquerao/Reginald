@@ -9,7 +9,7 @@ Throw a pizza wheel around a table of cakes, melons and jellies. It bounces off 
 
 ▶ **Play it here: https://coquerao.github.io/Reginald/** (phone or computer, no download)
 
-🎬 **Watch the demo video:** [media/reginald-demo.mp4](media/reginald-demo.mp4)
+🎬 **Watch the demo video:** [coquerao.github.io/Reginald/media/reginald-demo.mp4](https://coquerao.github.io/Reginald/media/reginald-demo.mp4)
 
 ![Sir Reginald introduces himself](docs/screenshots/hello.jpg)
 
@@ -18,13 +18,14 @@ Throw a pizza wheel around a table of cakes, melons and jellies. It bounces off 
 | | | |
 |---|---|---|
 | ![A table full of desserts](docs/screenshots/table.jpg) | ![The wheel at work](docs/screenshots/cutting.jpg) | ![Dinner, close up](docs/screenshots/eating.jpg) |
-| ![The dressing room](docs/screenshots/dressing.jpg) | ![Googly eyes and a tutu](docs/screenshots/outfit.jpg) | ![Down the runway](docs/screenshots/runway.jpg) |
+| ![Tap him too often and he threatens to disqualify you](docs/screenshots/dressing.jpg) | ![Splat! He hits the glass](docs/screenshots/outfit.jpg) | ![Dancing on roller skates](docs/screenshots/runway.jpg) |
 | ![The moonlit garden](docs/screenshots/garden.jpg) | ![The ice palace](docs/screenshots/ice.jpg) | ![A picnic on the moon](docs/screenshots/moon.jpg) |
 
 ## What's in it
 
 - **A cat with a life of his own.** Real 3D fur, ears, eyelids, brows, paws and tail that all move by themselves. He talks with a real voice and matching lips,
   chews, dances, laughs, cries, sulks, grooms himself and hits your wheel back with an oven glove.
+- **He plays with you.** While you think, he splats against the glass, starts a staring contest or nudges a cake. Tap him too often and he threatens to disqualify you.
 - **A dressing room.** 92 things to wear in 11 kinds (most of them free), from a top hat to a rubber duck, balloons or invisible fur, plus sliders for his belly, ears, fluff and voice.
   Spin him with your finger, tickle him, give him a bath, send him down the runway or take his picture. Usually he lets you. Sometimes he throws the hat away.
 - **60 levels in five places**, each with three stars: a patisserie, a moonlit garden, a royal banquet, an ice palace and the moon.
