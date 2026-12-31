@@ -19,6 +19,8 @@ src/*.js + style.css + template.html ──tools/build.py──▶ index.html + 
 | `cat.js` | his body (`G.rig`): loads `assets/cat.bin`, the skeleton, the fur shader, eyes, lids, brows, teeth, tongue, whiskers, and the springs that move every part |
 | `clothes.js` | everything he can wear as real 3D objects that hang on his bones (`G.CLOTHES`), and their shelf pictures |
 | `act.js` | how he behaves (`G.cat`): moods, lip shapes, chewing, tasting, dances and about 30 other movements (`Z`) |
+| `don.js` | getting dressed (`G.cat.don`): key poses for each kind of clothing, with the thing in his paws |
+| `shelf.js` | made by `tools/make_shelf.py`: where each piece of clothing is in `assets/img/shelf.webp` |
 | `buddies.js` | eyes and mouths on freshly cut halves |
 | `props.js` | the five places, their light, the obstacles, the silver dish cover (`G.set`) |
 | `stage.js` | the small theatre with its own camera (`G.stage`), used by the opening scene and the dressing room |
@@ -38,8 +40,9 @@ for the bill → next throw, `won()`, `lost()` or `levelEnd()`.
 ## Reginald
 
 He is a real 3D character with 29 bones. `tools/cat/sculpt.py` blends simple shapes into one smooth body and writes `assets/cat.bin`: points, bone
-weights, markings, bare skin, and the length and direction of the fur. The fur is the same body drawn 6 to 18 times, each layer further out and
-emptier (`FURV`/`FURF` in cat.js). Slower phones get fewer layers by themselves (`G.lite`).
+weights, markings, bare skin, and the length and direction of the fur. His coat is 84,000 real hairs over a painted skin
+(`grow`, `HAIRV`, `SKINF` in cat.js): thin leaves of three triangles, grown while the game loads. Never go back to see-through fur layers: they looked like
+paper and were slow. Far away or on slower phones there are fewer, wider hairs (`G.lite`, remembered in the save).
 
 Nothing sets a bone directly. Every frame `act.js` fills `M`, a list of wishes ("channels": head turn, jaw, left brow, right paw at x/y/z...), in this order:
 standing or at the table, mood, movement, speech, chewing, hitting. `R3.step` lets springs carry each part there, adds breathing, blinking, tail, ears and

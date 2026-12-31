@@ -8,7 +8,7 @@ Pictures, sounds, fonts and three.js stay separate files in assets/, so the page
 """
 import argparse, hashlib, os, re, shutil
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); SRC = os.path.join(ROOT, 'src')
-ORDER = ['kitchen.js', 'tour.js', 'lines.js', 'wardrobe.js', 'voice.js', 'icons.js', 'engine.js', 'food.js', 'cat.js', 'clothes.js', 'act.js', 'buddies.js', 'props.js', 'stage.js', 'dressing.js', 'game.js']
+ORDER = ['kitchen.js', 'tour.js', 'lines.js', 'wardrobe.js', 'voice.js', 'icons.js', 'shelf.js', 'engine.js', 'food.js', 'cat.js', 'clothes.js', 'act.js', 'don.js', 'buddies.js', 'props.js', 'stage.js', 'dressing.js', 'game.js']
 ap = argparse.ArgumentParser(); ap.add_argument('dst', nargs='?'); ap.add_argument('--app', action='store_true'); a = ap.parse_args()
 read = lambda *p: open(os.path.join(SRC, *p), encoding='utf-8').read()
 js = '\n'.join(read(f) for f in ORDER); tpl = read('template.html'); assert '/*__GAME__*/' in tpl and '/*__CSS__*/' in tpl

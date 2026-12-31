@@ -11,5 +11,5 @@ description: Add something new for Reginald to wear or a new way for him to move
    and `t`, one short funny line in his voice. The picture on the shelf is drawn by the game.
 3. **Fur colour or pattern:** a colour in `fur`, or a new branch in `FURF` (cat.js), its name in `PATS`, and a swatch `.p-name` in `style.css`.
 4. **A movement:** one function in `Z` (act.js) that says where his parts should be at second `t`. Keep paws outside his face (z above 1.9 in front of it).
-5. Record the line: see the record-voice skill. Then `python3 tools/build.py`.
+5. Record the line: see the record-voice skill. Then `python3 tools/build.py`, `python3 tools/make_shelf.py` for the picture on the shelf, and build again.
 6. Look at it from the front, the side and the back, with a big belly and while he dances.
