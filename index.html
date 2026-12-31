@@ -647,6 +647,7 @@ G.confetti = conf;
   const SHAPE = `uniform float fluff,fat,wet;uniform vec3 wind;uniform vec4 mo,cov;
 vec3 shape(vec3 p){                                              // belly, and the lips
  float b=exp(-pow((p.y-1.45)/.85,2.));float ax=abs(p.x),s=p.x<0.?-1.:1.;p.x+=s*min(ax,1.15)*fat*.34*b;if(ax<1.25&&p.y<2.9)p.z+=max(p.z,-.4)*fat*.36*b;
+ if(cov.y>0.&&p.y<.62&&p.z>-.45&&ax>.2&&ax<1.2)p=mix(p,vec3(s*.66,.27,.30),.30*cov.y*smoothstep(.62,.42,p.y));   // paws are squeezed into shoes
  if(p.z>.6&&p.y>2.5&&p.y<3.7){float g=exp(-(pow((ax-.45)/.24,2.)+pow((p.y-3.05)/.26,2.)));p.y+=mo.x*.19*g;p.x+=s*mo.y*.16*g;p.z-=abs(mo.x)*.05*g;float c=exp(-(p.x*p.x/.34+pow(p.y-3.03,2.)/.10));p.x*=1.-.42*mo.z*c;p.z+=.15*mo.z*c;float j=smoothstep(3.12,2.95,p.y);p.x+=mo.w*.16*j*exp(-p.x*p.x/.5);}return p;}`;
   // the colour of his coat at a point of the body, and the light on it: shared by the skin and the hairs
   const COAT = `uniform vec3 fur,alt,tint,lk,ck,la,ca,lb,cb,sky,gnd;uniform float pat,time;uniform vec4 hd;
