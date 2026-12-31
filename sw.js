@@ -1,5 +1,5 @@
 // Plays offline: the page is asked for again when online, everything else comes from the cache once it has been seen.
-const VERSION = '4617a5bce4';
+const VERSION = '97c416c959';
 self.addEventListener('install', e => { e.waitUntil(caches.open(VERSION).then(c => c.addAll(['./', 'assets/three.min.js', 'manifest.webmanifest'])).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(k => Promise.all(k.filter(n => n !== VERSION).map(n => caches.delete(n)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {

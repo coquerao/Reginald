@@ -70,7 +70,7 @@ void main(){vec3 r=h0.xyz,p=r,n=h1.xyz,d=h2.xyz;float rnd=h0.w,L=h1.w*fluff*(1.-
 #endif
  mat3 M=mat3(modelMatrix);float sc=length(M[0]);vec3 P=(modelMatrix*vec4(p,1.)).xyz;n=normalize(M*n);d=normalize(M*d);L*=sc;float ly=.74+.20*wet;
  vec3 q=P+L*(n*(t*(1.05-ly)-t*t*(.34-.18*ly))+d*(t*ly*.62+t*t*.40)+wind*t*t);vec3 T_=normalize(n*(1.05-ly-2.*t*(.34-.18*ly))+d*(ly*.62+t*.80)+wind*2.*t);
- vec3 v=normalize(cameraPosition-q);vec3 s=normalize(cross(v,T_));float w=max((.0056+.0044*h3.w)*sc*hw,distance(cameraPosition,q)*px)*(1.-pow(t,1.7));w*=step(.012,h1.w*fluff);q+=s*position.x*w;
+ vec3 v=normalize(cameraPosition-q);vec3 s=normalize(cross(v,T_));float w=max((.0056+.0044*h3.w)*sc*hw,distance(cameraPosition,q)*px)*(1.-pow(t,1.7));w*=smoothstep(.012,.030,L/sc);q+=s*position.x*w;
  vec3 N=normalize(n+s*position.x*.30+T_*.10);vec3 c=coat(r+off,h2.w,vec4(0.,h3.y,h3.z,0.));c*=.86+.30*rnd;c=mix(c,c*c*1.15,wet*.6);c=mix(c*vec3(.66,.63,.72),c*1.14+.008,t);
  float ao=mix(.34,1.,h3.x)*mix(.58,1.,t),sh=under(P,r+off);vec3 K=c*lit(N,sh)*ao;vec3 H=normalize(lk+v);float th=dot(T_,H),sp=pow(sqrt(max(0.,1.-th*th)),38.)*max(0.,dot(n,lk)+.25);float fz=pow(1.-max(0.,dot(n,v)),3.);
  K+=t*(sp*ck*sh*.075*(.35+rnd)*(1.+2.*wet)*mix(c*2.2,vec3(1.),.35)+fz*(cb*.26+sky*.26)*mix(c*1.6,vec3(.7),.22)*.8)*mix(.4,1.,h3.x);

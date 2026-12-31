@@ -36,7 +36,7 @@ async def main():
         b = await p.chromium.launch(args=['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--autoplay-policy=no-user-gesture-required'])
         c = await b.new_context(viewport={'width': W, 'height': H}, device_scale_factor=DPR); pg = await c.new_page(); n = [0]; pg.on('pageerror', lambda e: print('ERR', e))
         await pg.add_init_script(CLOCK); await pg.goto('http://localhost:8125/index.html'); await pg.wait_for_function("document.querySelector('#loading').hidden", timeout=120000)
-        js = pg.evaluate; await js(CAP + 'auto(); G.lite = 2; G.rig.quality(); A.wake()')
+        js = pg.evaluate; await js(CAP + 'auto(); G.lite = 0; G.rig.density(.72); A.wake()')
         await js("(async()=>{ await Promise.all('" + ' '.join(sorted(f[:-4] for f in os.listdir(ROOT + '/assets/sound') if f.endswith('.mp3'))) + "'.split(' ').map(A.load)); for (const k in VOICE) await A.load('say/' + VOICE[k].f); await document.fonts.load('40px \"Lilita One\"'); })()")
         async def roll(sec, until=None):
             for _ in range(int(sec * FPS + .5)):
