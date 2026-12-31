@@ -36,7 +36,7 @@ float h2(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5);}
 vec3 hue(float h){return clamp(abs(mod(h*6.+vec3(0,4,2),6.)-3.)-1.,0.,1.);}
 float ln(vec3 p){return texture(nz,p*.021).g*.62+texture(nz,p*.047).b*.38;}
 float heart(vec2 p){p.x=abs(p.x);p.y+=.25;return length(p-vec2(.25,.5)*min(1.,max(p.y,0.)*2.))-.27;}
-void main(){if(vW.y<clip.x&&vW.z>clip.y)discard;vec3 n=normalize(vN),v=normalize(cameraPosition-vW);vec4 a=texture(nz,vR*1.18),b=texture(nz,vR*.21+3.);float bare=vM.y,ins=vM.w,cr=vM.x,al=1.;
+void main(){if(vH>0.&&vM.z<.03)discard;vec4 a=texture(nz,vR*1.18);if(vH>0.&&a.r<.02+.62*pow(vH,.85))discard;vec4 b=texture(nz,vR*.21+3.);vec3 n=normalize(vN),v=normalize(cameraPosition-vW);float bare=vM.y,ins=vM.w,cr=vM.x,al=1.;
  if(vH>0.){if(vM.z<.03)discard;float th=mix(.20,.80,pow(vH,.85))+(b.r-.5)*.30*vH;if(a.r<th)discard;}
  float x=abs(vR.x);vec3 F=fur,q=vR;float nn=ln(vR*9.)-.5;
  if(pat>.5){
@@ -65,7 +65,7 @@ void main(){if(vW.y<clip.x&&vW.z>clip.y)discard;vec3 n=normalize(vN),v=normalize
 #include <colorspace_fragment>
 }`;
   const furMat = off => { const m = new T.ShaderMaterial({ uniforms: { ...U, off: { value: off || new V() } }, vertexShader: FURV, fragmentShader: FURF, extensions: { derivatives: true } }); return m; };
-  const shells = (geo, n) => { const g = new T.InstancedBufferGeometry(); for (const k in geo.attributes) g.setAttribute(k, geo.attributes[k]); g.setIndex(geo.index); g.setAttribute('sh', new T.InstancedBufferAttribute(new Float32Array(Array.from({ length: 24 }, (_, i) => i / (n - 1))), 1)); g.instanceCount = n; return g; };
+  const shells = (geo, n) => { const g = new T.InstancedBufferGeometry(); for (const k in geo.attributes) g.setAttribute(k, geo.attributes[k]); g.setIndex(geo.index); g.setAttribute('sh', new T.InstancedBufferAttribute(new Float32Array(Array.from({ length: 24 }, (_, i) => Math.max(0, 1 - i / (n - 1)))), 1)); g.instanceCount = n; return g; };
   const furry = (geo, off, len, o = {}) => { const p = geo.attributes.position, n = p.count, c = new Float32Array(n * 4), m = new Float32Array(n * 4); for (let i = 0; i < n; i++) { const d = o.comb ? o.comb(p.getX(i), p.getY(i), p.getZ(i)) : [0, -1, 0]; c.set([...d, 1], i * 4); m.set([o.cream || 0, 0, len / .4, 0], i * 4); } geo.setAttribute('comb', new T.BufferAttribute(c, 4)); geo.setAttribute('mask', new T.BufferAttribute(m, 4)); const M = furMat(off), k = new T.Mesh(shells(geo, o.n || 9), M); k.frustumCulled = false; return k; };
 
   /* ---------- the skeleton ---------- */
@@ -152,8 +152,8 @@ void main(){vec3 N=normalize(n),v=normalize(cameraPosition-w),z=normalize(look),
   // fewer fur layers when he is small on screen, and on slower phones (G.lite goes up when frames take too long)
   G.lite = 0; R3.quality = () => R3.shells(Math.max(6, (G.stage?.on ? 18 : 12) - G.lite * 3));
   // in the dark only his eyes can be seen
-  R3.dark = v => { for (const g of [headG, jawG, chestG, hipsG]) for (const o of g.children) if (!eyes.some(E => E.g === o)) o.visible = !v; for (const k in G.cat.items) for (const g of G.cat.items[k].g) g.visible = !v; };
-  R3.fat = 0; R3.fluff = 1; R3.eyes = eyes; R3.PATS = PATS; R3.shells = n => { shellN = n; const a = geoFur.attributes.sh; for (let i = 0; i < 24; i++) a.array[i] = i / (n - 1); a.needsUpdate = true; geoFur.instanceCount = n; };
+  R3.dark = v => { R3.isDark = !!v; for (const g of [headG, jawG, chestG, hipsG]) for (const o of g.children) if (!eyes.some(E => E.g === o)) o.visible = !v; for (const k in G.cat.items) for (const g of G.cat.items[k].g) g.visible = !v; };
+  R3.fat = 0; R3.fluff = 1; R3.eyes = eyes; R3.PATS = PATS; R3.shells = n => { shellN = n; const a = geoFur.attributes.sh; for (let i = 0; i < 24; i++) a.array[i] = Math.max(0, 1 - i / (n - 1)); a.needsUpdate = true; geoFur.instanceCount = n; };
   R3.colour = (f, p, iris) => { const gone = f === 'none'; if (gone) f = ''; for (const o of [skin, ...eyes.flatMap(E => E.u.map(u => u.children[0])), ...brows]) o.visible = !gone; U.fur.value.set(f || '#3a5080'); U.brow.value.set(f || '#3a5080').multiplyScalar(.34); U.pat.value = Math.max(0, PATS.indexOf(p || 'plain')); for (const m of eyeMat) m.uniforms.iris.value.set(iris || '#f2a51e'); };
   R3.lights = (L, k = 1) => { if (!L) return; const d = (o, u) => u.value.copy(o.position).normalize(); d(L.key, U.lk); d(L.a, U.la); d(L.b, U.lb); U.ck.value.copy(L.key.color).multiplyScalar(L.key.intensity * k); U.ca.value.copy(L.a.color).multiplyScalar(L.a.intensity * k); U.cb.value.copy(L.b.color).multiplyScalar(L.b.intensity * k); U.sky.value.copy(L.h.color).multiplyScalar(L.h.intensity * k); U.gnd.value.copy(L.h.groundColor).multiplyScalar(L.h.intensity * k); };
 }

@@ -16,10 +16,14 @@ src/*.js + style.css + template.html ──tools/build.py──▶ index.html + 
 | `icons.js` | one small SVG per gift |
 | `engine.js` | `G` (scene helpers, tweens, `G.wait`, particles, confetti), `G.save` (localStorage key `reginald-1`), `A` (sound) |
 | `food.js` | draws all desserts as one batched mesh; a cut face shows the inside, because the material is solid in 3D |
-| `act.js` | Reginald (`G.cat`): faces, fur shader, clothes, talking, chewing, dancing, laughing, crying, rage, oven glove |
+| `cat.js` | his body (`G.rig`): loads `assets/cat.bin`, the skeleton, the fur shader, eyes, lids, brows, teeth, tongue, whiskers, and the springs that move every part |
+| `clothes.js` | everything he can wear as real 3D objects that hang on his bones (`G.CLOTHES`), and their shelf pictures |
+| `act.js` | how he behaves (`G.cat`): moods, lip shapes, chewing, tasting, dances and about 30 other movements (`Z`) |
 | `buddies.js` | eyes and mouths on freshly cut halves |
 | `props.js` | the five places, their light, the obstacles, the silver dish cover (`G.set`) |
-| `game.js` | screens, input, the camera close-up, a run, the tour, the dressing room, the main loop |
+| `stage.js` | the small theatre with its own camera (`G.stage`), used by the opening scene and the dressing room |
+| `dressing.js` | the dressing room (`G.dressing`): shelves, shape sliders, spinning and touching him, runway, bath, photo, surprise |
+| `game.js` | screens, input, the camera close-up, a run, the tour, the opening scene, the main loop |
 
 Each file wraps itself in `{ }`; the shared names are `Kitchen`, `LINES`, `TASTES`, `WARDROBE`, `VOICE`, `ICON`, `T` (three.js), `G`, `A`, `$`.
 
@@ -33,6 +37,13 @@ for the bill → next throw, `won()`, `lost()` or `levelEnd()`.
 
 ## Reginald
 
-A flat picture (one per face, `assets/img/cat_*.webp`, rendered without clothes) on a bendable grid. `bend()` in act.js moves the belly, jaw,
-cheeks and swallowed lump, and clothes go through the same function, so they always stay on. Fur colours and patterns are made in the
-shader. Close-ups are a crop of the camera (`G.zoom(amount)`), so the background picture stays in place.
+He is a real 3D character with 29 bones. `tools/cat/sculpt.py` blends simple shapes into one smooth body and writes `assets/cat.bin`: points, bone
+weights, markings, bare skin, and the length and direction of the fur. The fur is the same body drawn 6 to 18 times, each layer further out and
+emptier (`FURV`/`FURF` in cat.js). Slower phones get fewer layers by themselves (`G.lite`).
+
+Nothing sets a bone directly. Every frame `act.js` fills `M`, a list of wishes ("channels": head turn, jaw, left brow, right paw at x/y/z...), in this order:
+standing or at the table, mood, movement, speech, chewing, hitting. `R3.step` lets springs carry each part there, adds breathing, blinking, tail, ears and
+belly wobble, and solves the arms and legs so that paws reach the place they were given. So a new movement is one small function in `Z`.
+
+At the table (`table(true)`) he leans towards the camera; on the stage (`table(false)`) he stands upright at the middle of the scene. All clothes and
+face parts use rest-pose coordinates: feet at y 0, neck 2.6, eyes 3.9, top of the head 5.0, front is +z.

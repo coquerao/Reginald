@@ -19,7 +19,7 @@ Read the doc that matches the task before changing anything:
    numbers (`s.R`), so today's table is the same for everybody and the bots can play them in Node.
 3. **A gold line is a promise.** Whatever the aim shows as a perfect half must be one. Run `node tests/rules.js` after touching the rules.
 4. **No slow motion.** The wheel always moves at its real speed. Use sound, stars, shake and Reginald's face for big moments.
-5. **Text he says is recorded.** Changing a line in `src/lines.js` or `src/wardrobe.js` means running `tools/voice.py`, otherwise he only meows it.
+5. **Text he says is recorded.** Changing a line in `src/lines.js` or `src/wardrobe.js` means running `tools/voice.py` and then `tools/lips.py`, otherwise he only meows it.
 6. **No pressure on the player:** no timers to come back, no streak guilt, nothing for sale, nothing random behind coins.
 
 ## Everyday commands
@@ -31,6 +31,8 @@ node tests/rules.js                   # perfect halves are kept, no throw lasts 
 node tests/tour.js                    # every star in all 60 levels can be won
 node tests/balance.js                 # how far random, casual, decent and expert players get in Endless dinner
 python3 tests/touch.py 390 844 phone  # plays with real touches in Chromium
+python3 tools/cat/sculpt.py           # rebuild his body after changing its shape
+python3 tools/make_trailer.py         # film the demo video from the game
 ```
 
 Testing agents live in `.claude/agents/`: playtester, game-designer, ux-reviewer, market-reviewer and balance-tester. Use them after a big change,

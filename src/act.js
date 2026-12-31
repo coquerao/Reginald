@@ -69,7 +69,7 @@
     fling(k) { const o = items[k]; if (!o) return; delete items[k]; wear[k] = 'none'; G.CLOTHES.fling(o); G.CLOTHES.cover(items); }, sink(v) { sink = v; }, slide(x) { slip = x; }, get slideX() { return X.x; },
     fat(f, now) { fatTo = Math.min(1.25, f); if (now) fat = fatTo; }, get kilos() { return 5.4 + fatTo * 21; }, balloon(on) { air = on ? .001 : 0; },
     ready(x) { gxw = up > 0 ? mix(gxw, x, .3) : x; up = Math.max(up, .35); }, swing() { hit = 1; up = .5; R3.kick(1.2); },
-    mouth: () => W(new V(0, 3.02, 1.72)), face: () => W(new V(0, 3.75, 1.3)), top: () => W(new V(0, 5.6, 0)),
+    mouth: () => W(new V(0, 3.02, 1.72)), face: () => W(new V(0, 3.75, 1.3)), top: () => W(new V(0, 5.6, 0)), chest: () => W(new V(0, 1.75, 1.2)),
     mood(f, sec = 0) { base = MOOD[f] ? f : 'c'; baseT = sec || 1e9; }, calm() { base = 'c'; baseT = 0; q = []; cur = null; act = null; chew = near = full = hot = tears = steam = danceT = 0; sink = slip = 0; yaw0 = 0; C.quiet(); }, look() { },
     act(...L) { q = L; cur = null; act = null; }, kick(v = 4) { R3.kick(v * .22); }, do: (n, d = 2, done) => run(n, d, done), stop: stopAct,
     quiet() { if (sp?.src) try { sp.src.stop(); } catch { } sp = null; voiceN = 0; },
